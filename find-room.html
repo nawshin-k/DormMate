@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Find a room · DormMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2D2D2D">
+</head>
+<body data-role="student" data-active="find">
+  <div class="app">
+    <main class="main">
+      <header>
+        <h1 class="page-title">Find a room near campus</h1>
+        <p class="page-sub">Verified listings only. Rent shown with the area average so you know what’s fair.</p>
+      </header>
+
+      <section class="card row" aria-label="Filters" style="align-items:flex-end;gap:20px 28px;padding:20px 24px">
+        <div class="field" style="flex:1 1 220px">
+          <label for="uni">University</label>
+          <select class="select" id="uni"></select>
+        </div>
+        <div class="field" style="flex:1 1 180px">
+          <label for="area">Area</label>
+          <select class="select" id="area"></select>
+        </div>
+        <div class="field">
+          <span class="label">Distance</span>
+          <div class="toggles" id="distance">
+            <button class="toggle" data-v="1">1 km</button>
+            <button class="toggle on" data-v="3">3 km</button>
+            <button class="toggle" data-v="5">5 km</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Who can stay</span>
+          <div class="toggles" id="gender">
+            <button class="toggle on" data-v="female">Female only</button>
+            <button class="toggle" data-v="male">Male only</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Type (choose any)</span>
+          <div class="toggles" id="types">
+            <button class="toggle soft on" data-v="seat">Seat in flat</button>
+            <button class="toggle soft" data-v="flat">Full flat</button>
+            <button class="toggle soft on" data-v="hostel">Hostel</button>
+            <button class="toggle soft" data-v="mess">Mess</button>
+          </div>
+        </div>
+        <div class="field" style="flex:1 1 200px">
+          <label for="rent">Max rent: <b id="rentLabel" style="color:var(--text)">৳8,000</b></label>
+          <input id="rent" type="range" min="2000" max="20000" step="500" value="8000" style="height:44px;accent-color:#6355D8">
+        </div>
+      </section>
+
+      <div class="row stretch">
+        <section aria-label="Results" class="col-1 stack-sm" style="flex:1 1 420px;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <p style="color:#fff" id="count" aria-live="polite"></p>
+            <label style="font-size:14px;color:var(--on-bg);display:flex;align-items:center;gap:8px">Sort
+              <select class="select" id="sort" style="height:38px;width:auto">
+                <option value="distance">Closest first</option>
+                <option value="rent">Lowest rent</option>
+              </select>
+            </label>
+          </div>
+          <div class="stack-sm" id="results" style="gap:14px"></div>
+        </section>
+
+        <section class="card" aria-label="Map" style="flex:1 1 420px;min-width:0;padding:12px;display:flex;flex-direction:column">
+          <div class="map" id="map" style="flex:1">
+            <div class="road-h"></div><div class="road-v"></div>
+            <div class="radius" id="radius"></div>
+            <div class="campus"><span id="campusName">NSU campus</span>
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2D2D2D" d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="#fff"/></svg>
+            </div>
+            <div id="pins"></div>
+            <p class="map-note" id="avgNote"></p>
+          </div>
+          <p class="small muted" style="padding:10px 6px 2px" id="mapHint">Demo map (the real map needs an internet connection).</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/api.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/pages/find-room.js"></script>
+</body>
+</html>

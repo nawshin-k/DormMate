@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Complaints · DormMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2D2D2D">
+</head>
+<body data-role="student" data-active="complaints">
+  <div class="app">
+    <main class="main">
+      <header>
+        <h1 class="page-title">Complaints</h1>
+        <p class="page-sub">Tell your owner about a problem and follow it until it’s fixed.</p>
+      </header>
+
+      <div class="row">
+        <form class="card stack-sm" style="flex:1 1 380px;min-width:0;gap:16px;padding:28px" id="complaintForm" novalidate>
+          <h2 class="card-title">Raise a complaint</h2>
+          <div class="field">
+            <span class="label">What’s the problem?</span>
+            <div class="toggles" id="category">
+              <button type="button" class="chip on">Water</button>
+              <button type="button" class="chip">Electricity</button>
+              <button type="button" class="chip">Gas</button>
+              <button type="button" class="chip">Internet</button>
+              <button type="button" class="chip">Safety</button>
+              <button type="button" class="chip">Other</button>
+            </div>
+          </div>
+          <div class="field"><label for="cTitle">Short title</label><input class="input" id="cTitle" placeholder="e.g. Kitchen sink is blocked"></div>
+          <div class="field"><label for="cDesc">Details</label><textarea class="textarea" id="cDesc" rows="4" placeholder="What happened, and since when?"></textarea></div>
+          <label class="dropzone" style="min-height:88px;flex-direction:row" for="cPhoto">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4335B8" stroke-width="1.8" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+            <span class="text-purple" id="photoLabel">Add a photo (optional)</span>
+          </label>
+          <input type="file" id="cPhoto" accept="image/*" class="sr-only">
+          <p class="error-text hidden" id="cError" role="alert"></p>
+          <button class="btn btn-primary" style="height:52px" type="submit">Send to owner</button>
+        </form>
+
+        <section class="stack" style="flex:1 1 420px;min-width:0;gap:16px" id="list" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/pages/complaints.js"></script>
+</body>
+</html>
