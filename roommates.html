@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Roommate search · DormMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2D2D2D">
+</head>
+<body data-role="student" data-active="roommates">
+  <div class="app">
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1 class="page-title">Roommate matches</h1>
+          <p class="page-sub"></p>
+        </div>
+        <button class="btn btn-white" style="height:50px" id="editPrefs">Edit my preferences</button>
+      </header>
+
+      <section class="card-dark" aria-label="Your preferences" style="padding:18px 24px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center">
+        <span class="tiny-caps" style="color:#C7C1F5">You</span>
+        <span id="prefs" style="display:contents"></span>
+      </section>
+
+      <section class="card" id="rmBox" aria-label="Roommate requests and my roommates" hidden></section>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <p style="color:#fff" id="matchCount" aria-live="polite"></p>
+        <label style="color:var(--on-bg);font-size:14px;display:flex;align-items:center;gap:10px">Match by
+          <select class="select" id="matchBy" style="height:40px;width:auto;padding:0 12px">
+            <option value="either">Area or university</option>
+            <option value="area">Same area</option>
+            <option value="university">Same university</option>
+          </select>
+        </label>
+        <label style="color:var(--on-bg);font-size:14px;display:flex;align-items:center;gap:10px">Minimum match
+          <input type="range" id="minScore" min="50" max="90" step="5" value="60" style="accent-color:#C7C1F5">
+          <b id="minLabel" style="color:#fff">60%</b>
+        </label>
+      </div>
+
+      <div class="row stretch" id="cards"></div>
+      <p class="small" style="color:var(--on-bg)"></p>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/pages/roommates.js"></script>
+</body>
+</html>

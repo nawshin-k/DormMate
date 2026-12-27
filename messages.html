@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Messages · DormMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2D2D2D">
+</head>
+<body data-role="student" data-allow="student owner" data-active="messages">
+  <div class="app">
+    <main class="main">
+      <h1 class="page-title">Messages</h1>
+      <section class="card chat">
+        <div class="chat-list">
+          <div style="padding:18px">
+            <label class="sr-only" for="chatSearch">Search conversations</label>
+            <input class="input" id="chatSearch" placeholder="Search conversations">
+          </div>
+          <div id="convos"></div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-head">
+            <div><p style="font-weight:600" id="chatName"></p><p class="small muted" id="chatAbout"></p></div>
+            <a class="small" id="chatListing" href="#">View listing</a>
+          </div>
+          <div class="chat-body" id="chatBody" aria-live="polite"></div>
+          <form class="chat-form" id="chatForm">
+            <label class="sr-only" for="msg">Message</label>
+            <input class="input" id="msg" placeholder="Write a message…" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/pages/messages.js"></script>
+</body>
+</html>
