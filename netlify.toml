@@ -1,0 +1,26 @@
+# Netlify settings for DormMate (plain HTML/CSS/JS: nothing to build)
+[build]
+  publish = "."
+
+# The database scripts and server-function code are not part of the website
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Always fetch the newest settings and code after you upload a new version
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "no-cache"

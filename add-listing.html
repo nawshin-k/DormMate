@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Add a listing · DormMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2D2D2D">
+</head>
+<body data-role="owner" data-active="add">
+  <div class="app">
+    <main class="main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="owner-dashboard.html">My properties</a> / Add a listing</nav>
+      <header>
+        <h1 class="page-title">Add a listing</h1>
+        <p class="page-sub">An admin checks every listing before students can see it, usually within 24 hours.</p>
+      </header>
+
+      <ol class="stepper" id="stepper" aria-label="Progress">
+        <li data-step="1"><span class="num">1</span>Basics</li>
+        <li data-step="2"><span class="num">2</span>Location</li>
+        <li data-step="3"><span class="num">3</span>Rooms and rent</li>
+        <li data-step="4"><span class="num">4</span>Photos</li>
+        <li data-step="5"><span class="num">5</span>Review and submit</li>
+      </ol>
+
+      <div class="row">
+        <form class="col-2 stack" id="listingForm" novalidate>
+
+          <!-- Step 1 -->
+          <section class="card stack-sm step" data-step="1" style="gap:16px">
+            <h2 class="card-title">1. Basics</h2>
+            <div class="field"><label for="title">Listing title</label><input class="input" id="title" placeholder="e.g. Seat in shared flat, Block C"></div>
+            <div class="row" style="gap:16px 28px">
+              <div class="field"><span class="label">Type of place</span>
+                <div class="toggles" id="type">
+                  <button type="button" class="toggle on" data-v="seat">Seat in flat</button>
+                  <button type="button" class="toggle" data-v="flat">Full flat</button>
+                  <button type="button" class="toggle" data-v="hostel">Hostel</button>
+                  <button type="button" class="toggle" data-v="mess">Mess</button>
+                </div>
+              </div>
+              <div class="field"><span class="label">Who can stay</span>
+                <div class="toggles" id="gender">
+                  <button type="button" class="toggle on" data-v="female">Female only</button>
+                  <button type="button" class="toggle" data-v="male">Male only</button>
+                  <button type="button" class="toggle" data-v="any">Anyone</button>
+                </div>
+              </div>
+            </div>
+            <div class="field"><label for="desc">Description</label><textarea class="textarea" id="desc" rows="4" placeholder="Room size, who lives there, house rules…"></textarea></div>
+          </section>
+
+          <!-- Step 2 -->
+          <section class="card stack-sm step" data-step="2" style="gap:16px">
+            <h2 class="card-title">2. Location</h2>
+            <div class="form-grid two">
+              <div class="field"><label for="address">Address</label><input class="input" id="address" placeholder="House, road, block"></div>
+              <div class="field"><label for="area">Area</label>
+                <select class="select" id="area"></select>
+              </div>
+            </div>
+            <div class="map" id="pinMap" style="min-height:240px;cursor:crosshair" role="application" aria-label="Map. Click to place the pin on your building.">
+              <div class="road-h" style="top:52%"></div>
+              <div id="pinMarker" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%)">
+                <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="#6355D8" d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="#fff"/></svg>
+              </div>
+              <p class="map-note" id="pinNote">Click the map to place the pin on your building</p>
+            </div>
+          </section>
+
+          <!-- Step 3 -->
+          <section class="card stack-sm step" data-step="3" style="gap:16px">
+            <h2 class="card-title">3. Rooms and rent</h2>
+            <div class="form-grid">
+              <div class="field"><label for="rent">Rent per seat (৳ / month)</label><input class="input" id="rent" type="number" min="0" step="100" placeholder="5500"></div>
+              <div class="field"><label for="seats">Total seats</label><input class="input" id="seats" type="number" min="1" value="3"></div>
+              <div class="field"><label for="free">Seats available</label><input class="input" id="free" type="number" min="0" value="1"></div>
+              <div class="field"><label for="advance">Advance (months of rent)</label><input class="input" id="advance" type="number" min="0" value="2"></div>
+              <div class="field"><label for="from">Available from</label><input class="input" id="from" type="date"></div>
+              <div class="field"><label for="gate">Gate closes at</label><input class="input" id="gate" type="time" value="23:00"></div>
+            </div>
+            <p class="small" style="font-weight:600" id="fairHint"></p>
+            <div class="field"><span class="label">Amenities and safety</span>
+              <div class="toggles" id="amenities" style="gap:8px"></div>
+            </div>
+          </section>
+
+          <!-- Step 4 -->
+          <section class="card stack-sm step" data-step="4" style="gap:16px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+              <h2 class="card-title">4. Photos</h2>
+              <span class="small muted" id="photoCount">0 of 5 added · the first photo is the cover</span>
+            </div>
+            <label class="dropzone" id="dropzone" for="photos">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4335B8" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
+              <span style="font-weight:600" class="text-purple">Drag photos here or click to upload</span>
+              <span class="small muted">JPG or PNG, up to 5 MB each. Show the room, bathroom, kitchen and building entrance.</span>
+            </label>
+            <input type="file" id="photos" accept="image/png, image/jpeg" multiple class="sr-only">
+            <div class="thumbs" id="thumbs"></div>
+          </section>
+
+          <!-- Step 5 -->
+          <section class="card stack-sm step" data-step="5" style="gap:12px">
+            <h2 class="card-title">5. Review and submit</h2>
+            <div id="review" class="stack-sm"></div>
+          </section>
+
+          <p class="error-text hidden" id="formError" role="alert" style="background:#fff;border-radius:8px;padding:10px 14px"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost-light" id="backBtn">Back</button>
+            <button type="button" class="btn btn-white" id="nextBtn" style="flex:1 1 200px">Continue</button>
+          </div>
+        </form>
+
+        <aside class="col-1 stack">
+          <section class="card" style="padding:20px">
+            <p class="tiny-caps text-purple" style="margin-bottom:12px">How students will see it</p>
+            <div class="listing-card" style="display:block">
+              <div class="photo" id="pvPhoto" style="height:140px;overflow:hidden"></div>
+              <div class="body">
+                <span class="badge badge-purple" style="align-self:flex-start" id="pvTag"></span>
+                <span class="l-title" id="pvTitle"></span>
+                <span class="small muted" id="pvArea"></span>
+                <span class="price" id="pvRent"></span>
+              </div>
+            </div>
+          </section>
+          <section class="card stack-sm" style="padding:20px">
+            <h2 style="font-size:17px;font-weight:600">Before you submit</h2>
+            <div id="checklist" class="stack-sm" style="gap:6px"></div>
+            <label class="btn btn-outline" for="proof" style="margin-top:4px">Upload ownership proof</label>
+            <input type="file" id="proof" class="sr-only" accept="image/*,application/pdf">
+          </section>
+          <button class="btn btn-ghost-light" id="draftBtn">Save as draft</button>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/api.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/pages/add-listing.js"></script>
+</body>
+</html>

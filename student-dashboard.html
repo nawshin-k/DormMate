@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard · DormMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2D2D2D">
+</head>
+<body data-role="student" data-active="dashboard">
+  <div class="app">
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow-on-bg" id="today"></p>
+          <h1 class="page-title" id="greeting">Hello, Nawshin</h1>
+          <p class="page-sub" id="studentSub">&nbsp;</p>
+        </div>
+        <a class="btn btn-white" href="find-room.html" style="height:52px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"/></svg>
+          Find a room
+        </a>
+      </header>
+
+      <section class="stats" aria-label="Overview">
+        <div class="stat"><p class="stat-label">Saved listings</p><p class="stat-value" id="savedCount">–</p><p class="stat-note" id="savedNote">&nbsp;</p></div>
+        <div class="stat"><p class="stat-label">Roommate matches</p><p class="stat-value" id="matchCount">–</p><p class="stat-note" id="matchNote">Above 80% compatibility</p></div>
+        <div class="stat"><p class="stat-label">Upcoming visits</p><p class="stat-value" id="visitCount">0</p><p class="stat-note" id="nextVisit"></p></div>
+        <div class="stat"><p class="stat-label">Next payment</p><p class="stat-value" id="rentDue">–</p><p class="stat-note" id="rentDate">&nbsp;</p></div>
+      </section>
+
+      <div class="row">
+        <section class="card col-2">
+          <div class="card-head">
+            <h2 class="card-title">Recommended for you</h2>
+            <a href="find-room.html" class="small">See all</a>
+          </div>
+          <div class="listing-grid" id="recommended"></div>
+        </section>
+
+        <div class="col-1 stack">
+          <section class="card">
+            <h2 class="card-title" style="margin-bottom:16px">Upcoming visits</h2>
+            <div class="stack-sm" id="visits"></div>
+          </section>
+          <section class="card-dark">
+            <p class="tiny-caps" style="color:#C7C1F5">My home</p>
+            <h2 style="margin-top:6px;font-size:18px;font-weight:600" id="homeTitle">Loading…</h2>
+            <p class="small" style="color:#CFCFCF;margin-top:4px" id="homeSub">&nbsp;</p>
+            <div class="row" style="gap:10px;margin-top:18px" id="homeActions"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/pages/student-dashboard.js"></script>
+</body>
+</html>
