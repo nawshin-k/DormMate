@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rent and payments · DormMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2D2D2D">
+</head>
+<body data-role="student" data-active="payments">
+  <div class="app">
+    <main class="main">
+      <header>
+        <h1 class="page-title">Rent and payments</h1>
+        <p class="page-sub"></p>
+      </header>
+
+      <div class="row stretch">
+        <section class="card" style="flex:2 1 460px;min-width:0;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:28px" id="dueCard"></section>
+        <section class="card-dark stack-sm" style="flex:1 1 260px;min-width:0" id="splitCard"></section>
+      </div>
+
+      <section class="stats" aria-label="Summary">
+        <div class="stat"><p class="stat-label" id="paidLabel">Paid so far</p><p class="stat-value" style="font-size:26px" id="paidTotal">–</p></div>
+        <div class="stat"><p class="stat-label">Advance held by owner</p><p class="stat-value" style="font-size:26px" id="advance">–</p></div>
+        <div class="stat"><p class="stat-label">Late payments</p><p class="stat-value" style="font-size:26px" id="late">–</p></div>
+      </section>
+
+      <div class="row">
+        <section class="card col-2">
+          <h2 class="card-title" style="margin-bottom:12px">Payment history</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Month</th><th>Invoice</th><th>Amount</th><th>Status</th><th>Receipt</th></tr></thead>
+              <tbody id="history"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card col-1 stack-sm" style="gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <h2 class="card-title">Mess expenses</h2>
+            <button class="btn btn-soft btn-sm" id="addExpense">Add expense</button>
+          </div>
+          <p class="small muted" id="expNote">Bazar and bills, split equally between flatmates</p>
+          <div class="stack-sm" id="expenses"></div>
+          <div class="divider"></div>
+          <div id="balances" style="background:var(--warn-bg);border-radius:8px;padding:12px 14px"></div>
+          <button class="btn btn-outline" id="settle">Settle up</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/pages/payments.js"></script>
+</body>
+</html>
